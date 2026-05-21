@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article["title"] }} — Klimov Heal{% endblock %}
+
+{% block content %}
+<section class="page">
+    <div class="container narrow">
+        <span class="tag">{{ article["category"] }}</span>
+        <h1>{{ article["title"] }}</h1>
+
+        <div class="article-box">
+            <p>{{ article["full_text"] }}</p>
+        </div>
+
+        <a class="btn" href="{{ url_for('articles') }}">Назад к материалам</a>
+    </div>
+</section>
+{% endblock %}

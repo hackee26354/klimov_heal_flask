@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Klimov Heal{% endblock %}
+
+{% block content %}
+<section class="page">
+    <div class="container form-page">
+        <div>
+            <span class="tag">новый пользователь</span>
+            <h1>Регистрация</h1>
+            <p class="lead">Пароль сохраняется в базе данных только в хешированном виде.</p>
+        </div>
+
+        <form class="form-card" method="post">
+            <label>
+                Имя пользователя
+                <input type="text" name="username" required>
+            </label>
+
+            <label>
+                Email
+                <input type="email" name="email" required>
+            </label>
+
+            <label>
+                Пароль
+                <input type="password" name="password" minlength="6" required>
+            </label>
+
+            <label>
+                Повторите пароль
+                <input type="password" name="password_repeat" minlength="6" required>
+            </label>
+
+            <button class="btn" type="submit">Зарегистрироваться</button>
+
+            <p class="muted">
+                Уже есть аккаунт?
+                <a href="{{ url_for('login') }}">Войти</a>
+            </p>
+        </form>
+    </div>
+</section>
+{% endblock %}

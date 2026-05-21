@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Практики — Klimov Heal{% endblock %}
+
+{% block content %}
+<section class="page">
+    <div class="container">
+        <span class="tag">защищённый раздел</span>
+        <h1>Личные практики</h1>
+        <p class="lead">Эта страница доступна только после входа в аккаунт.</p>
+
+        <div class="cards">
+            {% for practice in practices %}
+                <article class="card practice">
+                    <span class="category">{{ practice["time"] }}</span>
+                    <h3>{{ practice["title"] }}</h3>
+                    <p>{{ practice["text"] }}</p>
+                    <button class="more practice-button" type="button">Выполнено</button>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

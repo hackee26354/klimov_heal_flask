@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Вход — Klimov Heal{% endblock %}
+
+{% block content %}
+<section class="page">
+    <div class="container form-page">
+        <div>
+            <span class="tag">аккаунт</span>
+            <h1>Вход</h1>
+            <p class="lead">Войдите, чтобы открыть личные практики.</p>
+        </div>
+
+        <form class="form-card" method="post">
+            <label>
+                Имя пользователя или email
+                <input type="text" name="username_or_email" required>
+            </label>
+
+            <label>
+                Пароль
+                <input type="password" name="password" required>
+            </label>
+
+            <button class="btn" type="submit">Войти</button>
+
+            <p class="muted">
+                Нет аккаунта?
+                <a href="{{ url_for('register') }}">Зарегистрироваться</a>
+            </p>
+        </form>
+    </div>
+</section>
+{% endblock %}

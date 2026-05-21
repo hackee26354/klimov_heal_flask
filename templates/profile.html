@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль — Klimov Heal{% endblock %}
+
+{% block content %}
+<section class="page">
+    <div class="container narrow">
+        <span class="tag">личный кабинет</span>
+        <h1>Привет, {{ g.user["username"] }}</h1>
+
+        <div class="profile-card">
+            <p><b>Email:</b> {{ g.user["email"] }}</p>
+            <p><b>ID пользователя:</b> {{ g.user["id"] }}</p>
+            <p>Вы вошли в защищённый раздел приложения.</p>
+        </div>
+
+        <div class="actions">
+            <a class="btn" href="{{ url_for('practices') }}">Открыть практики</a>
+            <a class="btn btn-light" href="{{ url_for('logout') }}">Выйти</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Материалы — Klimov Heal{% endblock %}
+
+{% block content %}
+<section class="page">
+    <div class="container">
+        <span class="tag">база знаний</span>
+        <h1>Материалы</h1>
+        <p class="lead">Короткие заметки о биоэнергетике, фокусе и восстановлении.</p>
+
+        <div class="filters">
+            <a class="{% if current_category == 'all' %}active{% endif %}" href="{{ url_for('articles') }}">Все</a>
+
+            {% for category in categories %}
+                <a class="{% if current_category == category['category'] %}active{% endif %}"
+                   href="{{ url_for('articles', category=category['category']) }}">
+                    {{ category["category"] }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <div class="cards">
+            {% for article in articles %}
+                <article class="card">
+                    <span class="category">{{ article["category"] }}</span>
+                    <h3>{{ article["title"] }}</h3>
+                    <p>{{ article["short_text"] }}</p>
+                    <a class="more" href="{{ url_for('article_detail', article_id=article['id']) }}">Подробнее</a>
+                </article>
+            {% else %}
+                <p>Материалы не найдены.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

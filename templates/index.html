@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Klimov Heal{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="tag">биоэнергетическая информация</span>
+            <h1>Klimov <span>Heal</span></h1>
+            <p class="lead">
+                Веб-приложение о фокусе, восстановлении, энергетической гигиене и личном ресурсе.
+            </p>
+
+            <div class="actions">
+                <a class="btn" href="{{ url_for('articles') }}">Смотреть материалы</a>
+
+                {% if g.user %}
+                    <a class="btn btn-light" href="{{ url_for('practices') }}">Мои практики</a>
+                {% else %}
+                    <a class="btn btn-light" href="{{ url_for('register') }}">Создать аккаунт</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="energy-card">
+            <div class="orb"></div>
+            <div class="mini-card one">Фокус</div>
+            <div class="mini-card two">Баланс</div>
+            <div class="mini-card three">Ресурс</div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Последние материалы</h2>
+            <a href="{{ url_for('articles') }}">Все материалы →</a>
+        </div>
+
+        <div class="cards">
+            {% for article in articles %}
+                <article class="card">
+                    <span class="category">{{ article["category"] }}</span>
+                    <h3>{{ article["title"] }}</h3>
+                    <p>{{ article["short_text"] }}</p>
+                    <a class="more" href="{{ url_for('article_detail', article_id=article['id']) }}">Открыть</a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
